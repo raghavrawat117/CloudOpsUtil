@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Logic App Filter Tool</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .filters {
+            margin: 15px 0;
+        }
+
+        input[type="text"] {
+            width: 250px;
+            padding: 8px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        #result {
+            margin-top: 20px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .item {
+            padding: 4px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .count {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Logic App Filter Tool</h2>
+
+    <input type="file" id="fileInput" accept=".txt">
+
+    <div class="filters">
+        <h3>Filters</h3>
+
+        <input type="text" id="filter1" placeholder="Filter 1">
+        <input type="text" id="filter2" placeholder="Filter 2">
+        <input type="text" id="filter3" placeholder="Filter 3">
+        <input type="text" id="filter4" placeholder="Filter 4">
+    </div>
+
+    <div class="count" id="count">0 items</div>
+
+    <div id="result"></div>
+
+    <script>
+        let originalData = [];
+
+        document.getElementById('fileInput').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+
+            if (!file) return;
+
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+                originalData = event.target.result
+                    .split(/\r?\n/)
+                    .map(line => line.trim())
+                    .filter(line => line.length > 0);
+
+                applyFilters();
+            };
+
+            reader.readAsText(file);
+        });
+
+        document
+            .querySelectorAll('.filters input')
+            .forEach(input => {
+                input.addEventListener('input', applyFilters);
+            });
+
+        function applyFilters() {
+
+            const filters = [
+                document.getElementById('filter1').value.toLowerCase().trim(),
+                document.getElementById('filter2').value.toLowerCase().trim(),
+                document.getElementById('filter3').value.toLowerCase().trim(),
+                document.getElementById('filter4').value.toLowerCase().trim()
+            ].filter(f => f !== '');
+
+            let filteredData = originalData.filter(item => {
+
+                const lowerItem = item.toLowerCase();
+
+                return filters.every(filter =>
+                    lowerItem.includes(filter)
+                );
+            });
+
+            renderList(filteredData);
+        }
+
+        function renderList(data) {
+
+            const result = document.getElementById('result');
+
+            result.innerHTML = data
+                .map(item => `<div class="item">${item}</div>`)
+                .join('');
+
+            document.getElementById('count').innerText =
+                `${data.length} item(s) found`;
+        }
+    </script>
+
+</body>
+</html>
