@@ -425,3 +425,6 @@ FodyWeavers.xsd
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
 MultiFilterLogicAppList/local_logicData.txt
+JsonParserListMakerByQuery/JsonParserListMakerByQueryConsoleApp/local_MyENV.cs
+JsonParserListMakerByQuery/JsonParserListMakerByQueryConsoleApp/__Inputs/local_input.coffee
+JsonParserListMakerByQuery/JsonParserListMakerByQueryConsoleApp/__Outputs/local_output.coffee
