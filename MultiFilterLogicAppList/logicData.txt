@@ -1,0 +1,6 @@
+// Add File local_logicData.txt
+// because that is added in git ignore.
+------Content Like----------
+logic-systemName-shared-prod
+logic-systemName-event-outbound-prod
+logic-systemName-event-inbound-prod
